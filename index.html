@@ -105,7 +105,13 @@ body{background:radial-gradient(ellipse at 12% 18%,#f8d8c2 0,transparent 34%),ra
 .vow:before{border-color:#f4c18b35;box-shadow:0 0 0 28px #f4c18b08,0 0 0 58px #f4c18b06;animation:slowPulse 7s ease-in-out infinite}
 .vow h2 em{color:#f2b88e}
 .end{background:radial-gradient(ellipse at 50% 0,#f1d0ad,transparent 60%),#fff2e3}
-.giftbox{background:linear-gradient(135deg,#b64d3e,#813b32);box-shadow:0 16px 30px #572e2540,0 0 0 9px #b64d3e15;animation:giftBreath 3s ease-in-out infinite}
+.giftbox{background:linear-gradient(135deg,#b64d3e,#813b32);box-shadow:0 16px 30px #572e2540,0 0 0 9px #b64d3e15;animation:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
+.giftbox:before{transform-origin:50% 100%;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.giftbox .ribbon{transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.giftbox.open:before{transform:translateY(-24px) rotate(-9deg)}
+.giftbox.open .ribbon{transform:translate(-50%,-24px) rotate(18deg);opacity:.85}
+.giftbox.open:after{opacity:.55}
+.giftbox.open{animation:boxOpen .75s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 24px 42px #572e2555,0 0 0 15px #b64d3e12}
 .giftbox:before{background:linear-gradient(90deg,#d78b67,#b95b49);border-color:#8c3d32}
 .giftbox:after{background:#f1cf8e}
 .gift-label{color:#fff3dc}
@@ -124,6 +130,7 @@ footer{background:linear-gradient(90deg,#173b32,#754538,#173b32);color:#f4d8b7}
 @keyframes detailIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes slowPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.65}50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}}
 @keyframes giftBreath{0%,100%{box-shadow:0 16px 30px #572e2540,0 0 0 8px #b64d3e12}50%{box-shadow:0 20px 38px #572e2555,0 0 0 16px #b64d3e09}}
+@keyframes boxOpen{0%{transform:translateY(0) scale(1)}45%{transform:translateY(10px) scale(1.035)}100%{transform:translateY(18px) scale(.96)}}
 @keyframes noteRise{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes revealLift{from{filter:blur(4px)}to{filter:blur(0)}}
 @keyframes scrollHint{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(6px);opacity:1}}
@@ -174,14 +181,14 @@ footer{background:linear-gradient(90deg,#173b32,#754538,#173b32);color:#f4d8b7}
 #interactivePoster.poster-awake .poster-art{animation:posterArtBreath 1.3s cubic-bezier(.2,.8,.2,1)}
 #interactivePoster.poster-awake .poster-art path:nth-of-type(1),
 #interactivePoster.poster-awake .poster-art path:nth-of-type(2){animation:handLift 1.1s cubic-bezier(.2,.8,.2,1)}
-#interactivePoster.poster-awake .poster-art path:nth-of-type(3){animation:stemGrow 1.2s cubic-bezier(.2,.8,.2,1)}
+#interactivePoster.poster-awake .poster-art path:nth-of-type(3){animation:stemGrow 1.2s cubic-bezier(.2,.8,.2,1) both}
 #interactivePoster.poster-awake .poster-art path:nth-of-type(4),
 #interactivePoster.poster-awake .poster-art path:nth-of-type(5),
-#interactivePoster.poster-awake .poster-art path:nth-of-type(6){animation:leafTurn 1.1s cubic-bezier(.2,.8,.2,1)}
+#interactivePoster.poster-awake .poster-art path:nth-of-type(6){animation:leafTurn 1.1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sealTurn{0%{transform:rotate(-12deg) scale(1)}45%{transform:rotate(175deg) scale(1.12)}100%{transform:rotate(348deg) scale(1)}}
 @keyframes posterArtBreath{0%,100%{transform:scale(1)}45%{transform:scale(1.045)}}
 @keyframes handLift{0%,100%{transform:translateY(0)}45%{transform:translateY(-5px)}}
-@keyframes stemGrow{0%{transform:scaleY(.75)}100%{transform:scaleY(1)}}
+@keyframes stemGrow{0%{transform:scaleY(.75);stroke-dashoffset:180}100%{transform:scaleY(1);stroke-dashoffset:0}}
 @keyframes leafTurn{0%{transform:scale(.8) rotate(-8deg);opacity:.5}100%{transform:scale(1) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.seal.seal-awake,#interactivePoster.poster-awake .poster-art,.poster-art path{animation:none!important}}
 
@@ -201,8 +208,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
  <div class="hero-left"><div class="kicker">Небольшая выставка · Только для одного человека</div><div><h1>Музей всего,<br>что <em>ты мне дала.</em></h1><p class="hero-desc">Здесь нет дорогих экспонатов. Только вещи, которые невозможно купить, но которые я буду носить с собой всю жизнь.</p></div><div class="hero-foot"><small>Экспозиция открыта<br>29 ноября 2026 года</small><button class="seal" id="sealButton" type="button" aria-label="Повернуть печать">М</button></div></div>
  <div class="hero-right"><div class="poster" id="interactivePoster" role="button" tabindex="0" aria-label="Оживить центральную иллюстрацию"><div class="poster-inner"><div class="poster-top">Домашний музей · Личная коллекция</div>
  <svg class="poster-art" viewBox="0 0 360 390" fill="none" aria-label="Иллюстрация двух ладоней, бережно держащих росток">
- <path d="M56 263C79 237 106 229 133 244L174 270C192 281 211 279 230 269L282 242C300 232 316 242 311 258C305 278 274 297 248 311L191 344C166 359 137 355 113 340L57 305C42 296 43 276 56 263Z" fill="#d2a88f" stroke="#344b3e" stroke-width="2"/>
- <path d="M304 263C282 237 255 229 228 244L187 270C169 281 150 279 131 269L79 242C61 232 45 242 50 258C56 278 87 297 113 311L170 344C195 359 224 355 248 340L304 305C319 296 317 276 304 263Z" fill="#e1b99f" stroke="#344b3e" stroke-width="2"/>
+ <path d="M48 264C61 239 87 232 111 240L164 259C174 263 186 263 196 259L249 240C273 232 299 239 312 264C320 279 309 294 293 303L221 341C195 355 165 355 139 341L67 303C51 294 40 279 48 264Z" fill="#d9aa91" stroke="#344b3e" stroke-width="2"/>
+ <path d="M61 265C87 280 108 293 132 301M439 0" stroke="#a77862" stroke-width="2" stroke-linecap="round"/>
  <path d="M180 278C176 231 181 188 180 135" stroke="#506c51" stroke-width="5" stroke-linecap="round"/>
  <path d="M180 203C139 204 117 181 116 147C152 143 179 165 180 203Z" fill="#839a79" stroke="#344b3e" stroke-width="2"/>
  <path d="M181 171C191 133 220 119 250 128C245 162 218 184 181 171Z" fill="#9dad8c" stroke="#344b3e" stroke-width="2"/>
@@ -219,7 +226,10 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 <button class="exhibit" data-exhibit="2" aria-expanded="false"><div class="exhibit-art"><svg viewBox="0 0 160 140" fill="none"><path d="M39 25H121V117H39Z" fill="#f2eadc" stroke="#344b3e" stroke-width="2"/><path d="M54 45H106M54 60H100M54 75H108M54 90H91" stroke="#a44f3d" stroke-width="2" stroke-linecap="round"/><path d="M111 12L125 26L91 60L77 64L81 50L111 12Z" fill="#d2a88f" stroke="#344b3e" stroke-width="2"/><path d="M106 17L120 31" stroke="#344b3e" stroke-width="2"/></svg></div><div class="exhibit-copy"><span class="exhibit-num">ЭКСПОНАТ 03</span><h3>Уроки</h3><p>То, что я беру с собой во взрослую жизнь.</p><span class="exhibit-open">Прикоснуться к экспонату</span></div></button>
 <button class="exhibit" data-exhibit="3" aria-expanded="false"><div class="exhibit-art"><svg viewBox="0 0 160 140" fill="none"><path d="M24 111L68 67L91 89L137 35" stroke="#344b3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M111 35H137V61" stroke="#344b3e" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="67" r="5" fill="#a44f3d"/><circle cx="91" cy="89" r="5" fill="#a44f3d"/></svg></div><div class="exhibit-copy"><span class="exhibit-num">ЭКСПОНАТ 04</span><h3>Вперёд</h3><p>То, ради чего я хочу становиться лучше.</p><span class="exhibit-open">Прикоснуться к экспонату</span></div></button>
 </div>
-
+<div class="detail" id="exhibitDetail" hidden aria-live="polite">
+ <div><span class="exhibit-num" id="detailNum">ЭКСПОНАТ 01</span><h3 id="detailTitle">Корни</h3><p id="detailText"></p></div>
+ <button type="button" id="detailClose" aria-label="Закрыть описание">×</button>
+</div>
 </section>
 <section class="middle reveal"><button class="drawing art-interactive" id="livingDrawing" type="button" aria-label="Запустить анимацию иллюстрации"><svg viewBox="0 0 500 390" fill="none"><rect x="30" y="24" width="440" height="330" fill="#d7d2c2" stroke="#596b59" stroke-width="2"/><path d="M250 24V354M30 190H470" stroke="#596b59" stroke-width="3"/><path d="M54 48L250 190L446 48M54 330L250 190L446 330" stroke="#84917c" stroke-width="2"/><path d="M250 350C248 284 254 234 250 180" stroke="#526d52" stroke-width="5"/><path d="M250 251C203 249 175 221 180 181C222 180 250 207 250 251Z" fill="#80977a" stroke="#344b3e" stroke-width="2"/><path d="M251 218C266 172 303 156 339 172C326 213 294 233 251 218Z" fill="#a2ae91" stroke="#344b3e" stroke-width="2"/><path d="M250 181C222 145 225 108 254 80C281 111 278 151 250 181Z" fill="#9aaa88" stroke="#344b3e" stroke-width="2"/><path d="M250 181V350" stroke="#344b3e" stroke-width="2"/></svg><span class="drawing-caption">Авторская иллюстрация · Символ заботы и роста</span><span class="drawing-hint">ПРИКОСНИСЬ К РИСУНКУ</span></button><div><div class="overline">Главная часть коллекции</div><h2>Дом — это не адрес.<br><em>Это человек.</em></h2><p>Я могу оказаться в любом месте, повзрослеть, изменить планы, пройти через многое. Но есть вещи, которые не меняются. Ты всегда останешься моей мамой. А рядом с тобой мне всегда будет знакомо то самое чувство дома.</p><div class="pullquote">«Мне не нужно идеальное место. Мне важно, чтобы в моей жизни была ты».</div></div></section>
 <section class="letter-zone" id="letter"><div class="letter-wrap"><div class="letter-title reveal"><div class="overline">Экспонат без номера</div><h2>Письмо, которое я<br>не всегда умею сказать.</h2><p>Его не нужно читать быстро.</p></div>
@@ -242,18 +252,29 @@ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;ba
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 
 const cards=[...document.querySelectorAll('.exhibit')];
+const detail=$('#exhibitDetail'),detailNum=$('#detailNum'),detailTitle=$('#detailTitle'),detailText=$('#detailText');
+const exhibitCopy=[
+ ['Корни','Ты дала мне начало и основу. Мой характер, мои привычки и многое из того, что помогает мне идти дальше, выросло из того, что я получил от тебя.'],
+ ['Тепло','Для меня дом связан не со стенами. Это чувство, что есть человек, рядом с которым можно просто быть собой.'],
+ ['Уроки','Не все важные вещи произносятся вслух. Я уношу с собой твой пример, заботу и то, чему ты учила меня каждый день.'],
+ ['Вперёд','Я хочу расти, становиться надёжнее и строить жизнь, в которой будет больше спокойствия и радости. И часть этого желания начинается с благодарности тебе.']
+];
 cards.forEach((card,i)=>{
  const art=card.querySelector('.exhibit-art');
  card.setAttribute('aria-pressed','false');
  card.addEventListener('click',()=>{
-   const active=card.classList.toggle('is-awake');
-   card.setAttribute('aria-pressed',String(active));
-   art.classList.remove('replay');
-   void art.offsetWidth;
-   art.classList.add('replay');
+   const wasActive=card.classList.contains('is-awake');
+   cards.forEach((other)=>{other.classList.remove('is-awake');other.setAttribute('aria-pressed','false')});
+   if(wasActive){detail.hidden=true;return}
+   card.classList.add('is-awake');card.setAttribute('aria-pressed','true');
+   art.classList.remove('replay');void art.offsetWidth;art.classList.add('replay');
+   detailNum.textContent='ЭКСПОНАТ 0'+(i+1);detailTitle.textContent=card.querySelector('h3').textContent;detailText.textContent=exhibitCopy[i][1];
+   detail.hidden=false;
    if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(12);
+   if(innerWidth<760)setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
  });
 });
+$('#detailClose').addEventListener('click',()=>{detail.hidden=true;cards.forEach(card=>{card.classList.remove('is-awake');card.setAttribute('aria-pressed','false')})});
 
 const sealButton=$('#sealButton');
 sealButton.addEventListener('click',()=>{
