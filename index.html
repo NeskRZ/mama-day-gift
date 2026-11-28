@@ -202,63 +202,39 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 #interactivePoster:focus-visible{outline-color:#a34838!important;box-shadow:18px 22px 0 #b9795c,0 0 0 5px #fff3e5!important}
 .drawing{appearance:none;-webkit-appearance:none;border:0;outline:none}
 
-/* MOTION REPAIR: keep SVG geometry intact; animate compositions, not arbitrary paths. */
-.exhibit-art svg,
-.exhibit-art svg *{
-  transform-box:initial!important;
-}
-.exhibit-art svg path,
-.exhibit-art svg circle{
-  transform:none!important;
-  filter:none!important;
-  transition:none!important;
-}
-.exhibit-art svg{transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .75s!important}
-.exhibit.is-awake .exhibit-art svg{
-  transform:translateY(-5px) scale(1.035)!important;
-  filter:drop-shadow(0 10px 8px #46332330)!important;
-  animation:iconSettle .9s cubic-bezier(.2,.8,.2,1) both!important;
-}
-.exhibit-art.replay svg{animation:iconSettle .9s cubic-bezier(.2,.8,.2,1) both!important}
-@keyframes iconSettle{0%{translate:0 8px;scale:.96}55%{translate:0 -7px;scale:1.055}100%{translate:0 0;scale:1}}
-/* The diagonal illustration strokes had dash offsets longer than their paths. */
-.drawing svg>path,
-.drawing.is-awake svg>path{
-  stroke-dasharray:none!important;
-  stroke-dashoffset:0!important;
-  transform:none!important;
-  transition:none!important;
-}
-.drawing svg rect{transform:none!important;transition:stroke .6s!important}
-.drawing.is-awake svg rect{stroke:#a34838!important}
-.drawing.is-awake svg{animation:drawingBreath 1.15s cubic-bezier(.2,.8,.2,1) both}
-@keyframes drawingBreath{0%,100%{transform:scale(1)}45%{transform:scale(1.018)}}
-/* Stable gift opening: a single hinged lid, with no stretched borders or detached ribbon. */
-.giftbox{overflow:visible!important;transform-origin:50% 100%!important}
-.giftbox:before{
-  box-sizing:border-box!important;
-  height:25px!important;
-  border:1px solid #8c3d32!important;
-  border-bottom:0!important;
-  transform-origin:50% 100%!important;
-  backface-visibility:hidden;
-  transition:transform .72s cubic-bezier(.2,.75,.25,1)!important;
-}
-.giftbox.open:before{
-  transform:perspective(420px) rotateX(-118deg) translateY(-1px)!important;
-}
-.giftbox .ribbon{transition:opacity .25s,transform .55s!important}
-.giftbox.open .ribbon{opacity:0!important;transform:translate(-50%,-18px) scale(.7)!important}
-.giftbox.open{animation:giftBodySettle .72s cubic-bezier(.2,.8,.2,1) both!important}
-@keyframes giftBodySettle{0%{transform:translateY(0) scale(1)}55%{transform:translateY(7px) scale(1.025)}100%{transform:translateY(4px) scale(1)}}
-.giftbox.open:after{opacity:.35!important}
-.final-note{transition:grid-template-rows .65s cubic-bezier(.2,.8,.2,1),opacity .45s,margin .45s!important}
-.final-note.show{animation:noteRise .65s cubic-bezier(.2,.8,.2,1) both!important}
-@media(prefers-reduced-motion:reduce){
- .exhibit.is-awake .exhibit-art svg,.exhibit-art.replay svg,.drawing.is-awake svg,.giftbox.open,.final-note.show{animation:none!important}
- .giftbox:before,.giftbox .ribbon{transition:none!important}
-}
-
+/* MOTION SYSTEM REBUILD
+   Animate complete SVG compositions. Never stretch or rotate arbitrary paths.
+*/
+.poster-art,.exhibit-art svg,.drawing svg{transform-box:border-box}
+.poster-art path,.exhibit-art svg path,.exhibit-art svg circle,.drawing svg path,.drawing svg rect{animation:none!important;transform:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
+#interactivePoster.poster-awake .poster-art{animation:posterBreath 1.15s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes posterBreath{0%{transform:translateY(0) scale(1)}42%{transform:translateY(-7px) scale(1.025)}100%{transform:translateY(0) scale(1)}}
+.exhibit-art{overflow:hidden!important}
+.exhibit-art svg{overflow:visible}
+.exhibit-art.replay svg{animation:exhibitSettle .85s cubic-bezier(.2,.75,.25,1) both!important}
+.exhibit.is-awake .exhibit-art svg{filter:drop-shadow(0 8px 8px #46332335)}
+@keyframes exhibitSettle{0%{transform:translateY(8px) scale(.96)}55%{transform:translateY(-5px) scale(1.035)}100%{transform:translateY(0) scale(1)}}
+.drawing{overflow:hidden}
+.drawing svg{transform-origin:50% 50%;will-change:transform}
+.drawing.is-awake svg{animation:drawingSettle 1s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes drawingSettle{0%{transform:scale(1)}45%{transform:scale(1.022)}100%{transform:scale(1)}}
+/* Gift: a real hinged lid, not a thin pseudo-element pretending to be one. */
+.giftbox{perspective:900px!important;transform:none!important;transform-origin:50% 100%!important;overflow:visible!important;animation:none!important;transition:box-shadow .45s!important;will-change:box-shadow}
+.giftbox:before{content:none!important;display:none!important}
+.giftbox:after{transition:opacity .35s!important;z-index:2!important}
+.gift-lid{position:absolute;z-index:6;left:-9px;right:-9px;top:-29px;height:31px;display:block;box-sizing:border-box;border:1px solid #8c3d32;border-bottom:3px solid #813b32;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#e1a078 0%,#c96d56 100%);transform-origin:50% 100%;transform:rotateX(0deg);backface-visibility:hidden;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.25,1)}
+.gift-lid:after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 9px);width:18px;background:#f1cf8e}
+.giftbox .ribbon{z-index:7!important;transition:opacity .3s,transform .55s!important}
+.giftbox.open .gift-lid{transform:rotateX(112deg) translateY(-2px)}
+.giftbox.open .ribbon{opacity:0!important;transform:translate(-50%,-10px) scale(.65)!important}
+.giftbox.open:after{opacity:.22!important}
+.giftbox.open{box-shadow:0 24px 42px #572e2555,0 0 0 14px #b64d3e12!important}
+.giftbox .gift-label{z-index:8}
+.final-note{display:grid!important;grid-template-rows:0fr;opacity:0;margin-top:0;overflow:hidden;transition:grid-template-rows .62s cubic-bezier(.2,.75,.25,1),opacity .4s,margin-top .4s!important}
+.final-note>div{min-height:0;overflow:hidden}
+.final-note.show{grid-template-rows:1fr;opacity:1;margin-top:26px;animation:noteReveal .65s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes noteReveal{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#interactivePoster.poster-awake .poster-art,.exhibit-art.replay svg,.drawing.is-awake svg,.final-note.show{animation:none!important}.gift-lid,.giftbox .ribbon,.final-note{transition:none!important}}
 </style></head>
 <body><div class="noise"></div><div class="topline" id="topline"></div>
 <header class="nav hide" id="nav"><div class="nav-brand">Архив самого главного · № 001</div><div class="nav-right"><span class="nav-count" id="navCount">ВХОД</span><button id="letterLink">К письму ↓</button></div></header>
@@ -301,7 +277,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 <p class="sign">Я люблю тебя, мам.<br>Спасибо, что ты есть.</p><div class="letter-bottom"><span>С любовью</span><span>Твой сын</span></div></article></div></section>
 <section class="vow"><div class="vow-inner reveal"><div class="overline" style="color:#d5b39a">То, что я хочу пронести дальше</div><h2>Я обязательно стану<br><em>настоящим мужчиной.</em></h2><p>Не потому, что должен кому-то что-то доказать. А потому, что хочу быть человеком, за которого тебе будет спокойно. Хочу научиться отвечать за свою жизнь, держать слово и делать добро не на словах, а в поступках.</p><p>И когда-нибудь я очень хочу отплатить тебе не подарками, а спокойствием за меня и уверенностью, что у твоего сына всё получится.</p><div class="handnote">Я буду стараться. Обещаю.</div></div></section>
 <section class="end"><div class="overline">Последний зал · Но не последняя страница</div><h2>У меня для тебя<br><em>есть ещё одна вещь.</em></h2><p>Небольшая записка. Её не было в экспозиции. Я спрятал её отдельно.</p>
-<div class="box-area"><button class="giftbox" id="giftbox" aria-expanded="false" aria-controls="finalNote"><span class="ribbon"></span><span class="gift-label">Открыть</span></button><div class="box-hint">Нажми на подарок</div></div>
+<div class="box-area"><button class="giftbox" id="giftbox" aria-expanded="false" aria-controls="finalNote"><span class="gift-lid" aria-hidden="true"></span><span class="ribbon" aria-hidden="true"></span><span class="gift-label">Открыть</span></button><div class="box-hint">Нажми на подарок</div></div>
 <div class="final-note" id="finalNote" aria-live="polite"><div><p>Мам, пожалуйста, береги себя. Не забывай отдыхать, радоваться мелочам и заботиться о себе так же, как ты заботишься о других. Я очень рад, что именно ты — моя мама. И сколько бы мне ни было лет, для меня всегда будет важно знать, что ты есть.</p><div class="handnote">Я люблю тебя. Твой сын.</div></div></div></section>
 <footer>Частная коллекция · Вход только по любви · Сделано сыном</footer>
 <script>
@@ -365,8 +341,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer
  addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);poster.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg) rotate(2deg)';raf=0})},{passive:true});
  addEventListener('pointerleave',()=>poster.style.transform='rotate(2deg)');
 }
-// A gentle entrance for each exhibit, staggered as the gallery enters view.
-if(!reduce&&'IntersectionObserver'in window){const galleryIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cards.forEach((c,i)=>{c.animate([{opacity:0,transform:'translateY(34px) rotate('+(i%2?2:-2)+'deg)'},{opacity:1,transform:'translateY(0) rotate(0deg)'}],{duration:720,delay:i*110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})});galleryIO.disconnect()}}),{threshold:.18});galleryIO.observe($('#gallery'))}
-
+// Removed WAAPI fill-mode transforms that were overriding card layout.
 })();
 </script></body></html>
