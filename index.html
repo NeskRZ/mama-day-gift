@@ -201,6 +201,64 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 .seal:focus-visible{outline-color:#f2b88e!important;box-shadow:0 0 0 5px #f2b88e20!important}
 #interactivePoster:focus-visible{outline-color:#a34838!important;box-shadow:18px 22px 0 #b9795c,0 0 0 5px #fff3e5!important}
 .drawing{appearance:none;-webkit-appearance:none;border:0;outline:none}
+
+/* MOTION REPAIR: keep SVG geometry intact; animate compositions, not arbitrary paths. */
+.exhibit-art svg,
+.exhibit-art svg *{
+  transform-box:initial!important;
+}
+.exhibit-art svg path,
+.exhibit-art svg circle{
+  transform:none!important;
+  filter:none!important;
+  transition:none!important;
+}
+.exhibit-art svg{transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .75s!important}
+.exhibit.is-awake .exhibit-art svg{
+  transform:translateY(-5px) scale(1.035)!important;
+  filter:drop-shadow(0 10px 8px #46332330)!important;
+  animation:iconSettle .9s cubic-bezier(.2,.8,.2,1) both!important;
+}
+.exhibit-art.replay svg{animation:iconSettle .9s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes iconSettle{0%{translate:0 8px;scale:.96}55%{translate:0 -7px;scale:1.055}100%{translate:0 0;scale:1}}
+/* The diagonal illustration strokes had dash offsets longer than their paths. */
+.drawing svg>path,
+.drawing.is-awake svg>path{
+  stroke-dasharray:none!important;
+  stroke-dashoffset:0!important;
+  transform:none!important;
+  transition:none!important;
+}
+.drawing svg rect{transform:none!important;transition:stroke .6s!important}
+.drawing.is-awake svg rect{stroke:#a34838!important}
+.drawing.is-awake svg{animation:drawingBreath 1.15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drawingBreath{0%,100%{transform:scale(1)}45%{transform:scale(1.018)}}
+/* Stable gift opening: a single hinged lid, with no stretched borders or detached ribbon. */
+.giftbox{overflow:visible!important;transform-origin:50% 100%!important}
+.giftbox:before{
+  box-sizing:border-box!important;
+  height:25px!important;
+  border:1px solid #8c3d32!important;
+  border-bottom:0!important;
+  transform-origin:50% 100%!important;
+  backface-visibility:hidden;
+  transition:transform .72s cubic-bezier(.2,.75,.25,1)!important;
+}
+.giftbox.open:before{
+  transform:perspective(420px) rotateX(-118deg) translateY(-1px)!important;
+}
+.giftbox .ribbon{transition:opacity .25s,transform .55s!important}
+.giftbox.open .ribbon{opacity:0!important;transform:translate(-50%,-18px) scale(.7)!important}
+.giftbox.open{animation:giftBodySettle .72s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes giftBodySettle{0%{transform:translateY(0) scale(1)}55%{transform:translateY(7px) scale(1.025)}100%{transform:translateY(4px) scale(1)}}
+.giftbox.open:after{opacity:.35!important}
+.final-note{transition:grid-template-rows .65s cubic-bezier(.2,.8,.2,1),opacity .45s,margin .45s!important}
+.final-note.show{animation:noteRise .65s cubic-bezier(.2,.8,.2,1) both!important}
+@media(prefers-reduced-motion:reduce){
+ .exhibit.is-awake .exhibit-art svg,.exhibit-art.replay svg,.drawing.is-awake svg,.giftbox.open,.final-note.show{animation:none!important}
+ .giftbox:before,.giftbox .ribbon{transition:none!important}
+}
+
 </style></head>
 <body><div class="noise"></div><div class="topline" id="topline"></div>
 <header class="nav hide" id="nav"><div class="nav-brand">Архив самого главного · № 001</div><div class="nav-right"><span class="nav-count" id="navCount">ВХОД</span><button id="letterLink">К письму ↓</button></div></header>
