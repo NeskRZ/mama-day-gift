@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211522">
+  <meta name="description" content="Маме. Самые важные слова, которые не всегда получается сказать вслух.">
+  <title>Маме · 29 ноября</title>
+  <style>
+    :root{color-scheme:dark;--bg:#211522;--bg2:#2b1b2c;--plum:#493047;--cream:#f4eadb;--muted:#c9b9c3;--rose:#d7a9ad;--gold:#d8bd91;--line:rgba(244,234,219,.16)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(ellipse at 12% 8%,#754b68 0,transparent 36%),radial-gradient(ellipse at 90% 78%,#60405b 0,transparent 34%);z-index:-1}
+    .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:5}
+    .wrap{width:min(100% - 40px,760px);margin:auto}
+    header{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 0 64px;position:relative}
+    .eyebrow{font:600 10px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+    h1{font-size:clamp(54px,13vw,104px);font-weight:400;line-height:.98;letter-spacing:-.055em;margin:28px 0 22px}
+    h1 em{font-weight:400;color:var(--rose)}
+    .intro{max-width:440px;margin:0 auto;color:var(--muted);font-size:clamp(16px,4vw,19px)}
+    .date{margin-top:42px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .scroll:after{content:"";width:1px;height:30px;background:linear-gradient(var(--gold),transparent)}
+    main{padding-bottom:90px}
+    section{padding:68px 0;border-top:1px solid var(--line)}
+    .kicker{color:var(--gold);font:600 10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+    h2{font-size:clamp(30px,7vw,48px);font-weight:400;line-height:1.12;letter-spacing:-.035em;margin:14px 0 24px}
+    p{font-size:18px;margin:0 0 18px}
+    .soft{color:var(--muted)}
+    .quote{font-size:clamp(23px,5.5vw,34px);line-height:1.35;color:#f1d8d1;margin:28px 0;padding-left:22px;border-left:1px solid var(--rose)}
+    .letter-card{margin-top:26px;padding:clamp(24px,6vw,46px);background:linear-gradient(145deg,rgba(244,234,219,.075),rgba(244,234,219,.025));border:1px solid var(--line);border-radius:3px;box-shadow:0 24px 80px rgba(0,0,0,.16)}
+    .letter-card p{font-size:clamp(17px,4vw,19px);line-height:1.85}
+    .letter-card p:last-child{margin-bottom:0}
+    .sign{margin-top:34px!important;color:var(--rose);font-style:italic;font-size:23px!important}
+    .rule{width:46px;height:1px;background:var(--gold);margin:28px 0}
+    .promise{padding:36px 0;text-align:center}
+    .promise p{font-size:clamp(22px,5vw,31px);line-height:1.5;color:var(--cream)}
+    .promise small{display:block;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:24px}
+    .last{padding:58px 0 30px;text-align:center}
+    .last h2{font-size:clamp(36px,9vw,66px)}
+    .last p{color:var(--muted);max-width:500px;margin:0 auto 26px}
+    button{border:1px solid rgba(216,189,145,.65);background:transparent;color:var(--cream);padding:14px 22px;font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+    button:hover{background:var(--cream);color:var(--bg);transform:translateY(-2px)}
+    button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .hidden-note{display:none;margin:30px auto 0;max-width:560px;padding:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#f1d8d1;font-size:21px;line-height:1.6}
+    .hidden-note.show{display:block;animation:appear .7s ease both}
+    footer{padding:28px 0 42px;text-align:center;color:#a994a3;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @media(min-width:700px){section{padding:86px 0}.letter-card{padding:52px 60px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="wrap">
+    <div>
+      <div class="eyebrow">29 ноября · День матери</div>
+      <h1>Для тебя,<br><em>мама.</em></h1>
+      <p class="intro">Есть вещи, которые я не всегда умею говорить вслух. Поэтому сегодня я собрал их здесь.</p>
+      <div class="date">С любовью · от сына</div>
+    </div>
+    <div class="scroll" aria-hidden="true">Листай ниже</div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="kicker">Самое главное</div>
+      <h2>Спасибо тебе за меня.</h2>
+      <p>Спасибо за то, что подарила мне жизнь. За твою доброту, за твой характер, за принципы, которым ты меня научила, и за то, как ты относишься к людям.</p>
+      <p>Когда я смотрю на то, каким бывает отношение некоторых людей друг к другу, я особенно понимаю, как мне повезло с воспитанием. Я рад, что ты вырастила меня именно таким. И во многом то хорошее, что есть во мне, появилось благодаря тебе.</p>
+      <div class="quote">Ты умеешь улыбаться и шутить даже тогда, когда тебе самой, возможно, совсем не до смеха.</div>
+      <p class="soft">Я замечаю это. Может быть, не всегда говорю, но замечаю. И очень ценю.</p>
+    </section>
+
+    <section>
+      <div class="kicker">То, что не всегда получается сказать</div>
+      <h2>Я не всегда говорю, но я люблю тебя.</h2>
+      <p>Мне не так просто произносить такие слова. Чаще я стараюсь показывать отношение поступками, а не разговорами. Иногда из-за этого может казаться, будто я говорю слишком мало.</p>
+      <p>Но это совсем не значит, что я чувствую мало. Ты для меня гораздо важнее, чем я умею объяснить.</p>
+    </section>
+
+    <section>
+      <div class="kicker">Письмо тебе</div>
+      <h2>Мам, прочитай это.</h2>
+      <div class="letter-card">
+        <p>Мам, я хочу, чтобы ты знала: я очень благодарен тебе за всё. За жизнь, за заботу, за терпение и за то, что даже в непростые времена ты находишь силы улыбаться.</p>
+        <p>Я понимаю, что не всегда был рядом и не всегда показывал, насколько сильно тебя ценю. Возможно, раньше я не так часто приезжал домой из колледжа. Возможно, в будущем обстоятельства сложатся так, что ты будешь видеть меня нечасто. У меня будет своя жизнь, свои заботы, свои дороги.</p>
+        <p>Но я хочу, чтобы ты всегда знала одну вещь: где бы я ни находился и сколько бы времени ни прошло, я каждый день буду помнить, что у меня есть дом. Место, где меня ждёт мама. И каждый раз, возвращаясь домой, я буду радоваться тому, что ты есть. Что я могу тебя обнять, поговорить с тобой, услышать твой голос и просто побыть рядом.</p>
+        <p>Я очень хочу однажды сделать твою жизнь легче. Чтобы у тебя было меньше поводов переживать, чтобы ты чаще улыбалась не потому, что нужно держаться, а потому, что тебе действительно хорошо. Чтобы у тебя было больше спокойствия, радости и того счастья, которого ты заслуживаешь.</p>
+        <p>Я ещё не всё в жизни сделал и не всё могу дать тебе сейчас. Но я не забываю, сколько ты для меня сделала. И я хочу, чтобы однажды ты увидела, что всё, чему ты меня учила, не пропало зря.</p>
+        <p class="sign">Я люблю тебя, мам. Спасибо, что ты есть.</p>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="kicker">Моё обещание</div>
+      <p>«Я обязательно стану настоящим мужчиной. И во многом таким я стану благодаря тебе».</p>
+      <div class="rule" style="margin:28px auto"></div>
+      <small>Я помню, откуда я родом и кто всегда будет ждать меня дома.</small>
+    </section>
+
+    <section class="last">
+      <div class="kicker">И ещё кое-что</div>
+      <h2>Это для тебя.</h2>
+      <p>Нажми, когда дочитаешь. Там несколько слов, которые я особенно хочу, чтобы ты услышала.</p>
+      <button id="reveal" type="button" aria-expanded="false" aria-controls="hiddenNote">Открыть последнее послание</button>
+      <div class="hidden-note" id="hiddenNote" aria-live="polite">Мам, пожалуйста, береги себя. Не забывай отдыхать, радоваться мелочам и заботиться о себе так же, как ты заботишься о других. Я очень рад, что именно ты — моя мама. И сколько бы мне ни было лет, для меня всегда будет важно знать, что ты есть.</div>
+    </section>
+  </main>
+  <footer class="wrap">Сделано с любовью · для самой родной мамы</footer>
+  <script>
+    const progress=document.getElementById('progress');
+    const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
+    addEventListener('scroll',update,{passive:true});update();
+    const button=document.getElementById('reveal'),note=document.getElementById('hiddenNote');
+    button.addEventListener('click',()=>{const open=note.classList.toggle('show');button.setAttribute('aria-expanded',String(open));button.textContent=open?'Спрятать послание':'Открыть последнее послание';if(open)note.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+  </script>
+</body>
+</html>
