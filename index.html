@@ -235,6 +235,14 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 .final-note.show{grid-template-rows:1fr;opacity:1;margin-top:26px;animation:noteReveal .65s cubic-bezier(.2,.75,.25,1) both!important}
 @keyframes noteReveal{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#interactivePoster.poster-awake .poster-art,.exhibit-art.replay svg,.drawing.is-awake svg,.final-note.show{animation:none!important}.gift-lid,.giftbox .ribbon,.final-note{transition:none!important}}
+
+/* Touchscreens keep :hover latched after a tap in some mobile browsers. */
+@media(hover:none){
+ .exhibit:hover{transform:none!important;box-shadow:0 5px 0 #b58b70,0 12px 30px #6b46301a!important}
+ .exhibit:hover .exhibit-art svg{transform:none!important}
+ .exhibit:hover:after{transform:translateX(-130%)!important}
+ .giftbox:hover{transform:none!important}
+}
 </style></head>
 <body><div class="noise"></div><div class="topline" id="topline"></div>
 <header class="nav hide" id="nav"><div class="nav-brand">Архив самого главного · № 001</div><div class="nav-right"><span class="nav-count" id="navCount">ВХОД</span><button id="letterLink">К письму ↓</button></div></header>
