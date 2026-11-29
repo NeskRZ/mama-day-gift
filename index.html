@@ -238,6 +238,17 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 @keyframes noteReveal{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media(hover:none){.giftbox:hover{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.poster-plant,.poster-plant *,.middle-tree,.middle-tree *,.giftbox:after,.envelope-letter,.envelope-seal,.final-note{animation:none!important;transition:none!important}}
+
+/* Three separate leaves, each anchored to its own base. */
+.poster-plant .plant-leaves{transform:none!important;animation:none!important}
+.poster-plant .plant-leaves path{transform-box:fill-box!important;transform-origin:0% 100%!important;animation:none!important;opacity:1!important}
+#interactivePoster.poster-awake .poster-plant .leaf-left{animation:leafUnfurlLeft .95s .12s cubic-bezier(.18,.8,.25,1) both!important}
+#interactivePoster.poster-awake .poster-plant .leaf-right{animation:leafUnfurlRight .95s .42s cubic-bezier(.18,.8,.25,1) both!important}
+#interactivePoster.poster-awake .poster-plant .leaf-top{animation:leafUnfurlTop 1.05s .72s cubic-bezier(.18,.8,.25,1) both!important}
+@keyframes leafUnfurlLeft{0%{opacity:.35;transform:rotate(-48deg) scale(.35)}70%{opacity:1;transform:rotate(8deg) scale(1.08)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes leafUnfurlRight{0%{opacity:.35;transform:rotate(48deg) scale(.35)}70%{opacity:1;transform:rotate(-8deg) scale(1.08)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes leafUnfurlTop{0%{opacity:.25;transform:rotate(-25deg) scale(.25)}72%{opacity:1;transform:rotate(6deg) scale(1.1)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#interactivePoster.poster-awake .poster-plant .plant-leaves path{animation:none!important;opacity:1!important;transform:none!important}}
 </style></head>
 <body><div class="noise"></div><div class="topline" id="topline"></div>
 <header class="nav hide" id="nav"><div class="nav-brand">Архив самого главного · № 001</div><div class="nav-right"><span class="nav-count" id="navCount">ВХОД</span><button id="letterLink">К письму ↓</button></div></header>
@@ -250,9 +261,9 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
  <g class="poster-plant">
  <path class="plant-stem" d="M180 278C176 231 181 188 180 135" stroke="#506c51" stroke-width="5" stroke-linecap="round"/>
  <g class="plant-leaves">
-  <path d="M180 203C139 204 117 181 116 147C152 143 179 165 180 203Z" fill="#839a79" stroke="#344b3e" stroke-width="2"/>
-  <path d="M181 171C191 133 220 119 250 128C245 162 218 184 181 171Z" fill="#9dad8c" stroke="#344b3e" stroke-width="2"/>
-  <path d="M180 137C162 111 166 82 190 62C212 86 208 117 180 137Z" fill="#a9b894" stroke="#344b3e" stroke-width="2"/>
+  <path class="leaf-left" d="M180 203C139 204 117 181 116 147C152 143 179 165 180 203Z" fill="#839a79" stroke="#344b3e" stroke-width="2"/>
+  <path class="leaf-right" d="M181 171C191 133 220 119 250 128C245 162 218 184 181 171Z" fill="#9dad8c" stroke="#344b3e" stroke-width="2"/>
+  <path class="leaf-top" d="M180 137C162 111 166 82 190 62C212 86 208 117 180 137Z" fill="#a9b894" stroke="#344b3e" stroke-width="2"/>
  </g>
  <path class="plant-roots" d="M180 278C167 256 148 246 128 247M181 278C198 253 218 245 238 247" stroke="#344b3e" stroke-width="2"/>
  <circle class="plant-seed" cx="180" cy="135" r="5" fill="#a44f3d"/>
