@@ -212,11 +212,16 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 @keyframes stemGrow{0%{opacity:.3;transform:scaleY(.08)}75%{opacity:1;transform:scaleY(1.05)}100%{transform:scaleY(1)}}
 @keyframes leavesOpen{0%{opacity:0;transform:scale(.35) rotate(-8deg)}70%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes seedGlow{0%{opacity:0;transform:scale(.2)}65%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
-#interactivePoster.poster-awake .poster-plant{animation:plantWake 1.15s cubic-bezier(.2,.8,.2,1) both,plantSway 2.2s 1.15s ease-in-out both}\n#interactivePoster.poster-awake .plant-stem{animation:stemGrow 1.1s cubic-bezier(.2,.8,.2,1) both}\n#interactivePoster.poster-awake .plant-leaves{animation:leavesOpen 1.25s .28s cubic-bezier(.2,.8,.2,1) both}\n#interactivePoster.poster-awake .plant-seed{animation:seedGlow 1.4s .35s ease-out both}
+#interactivePoster.poster-awake .poster-plant{animation:plantWake 1.15s cubic-bezier(.2,.8,.2,1) both,plantSway 2.2s 1.15s ease-in-out both}
+#interactivePoster.poster-awake .plant-stem{animation:stemGrow 1.1s cubic-bezier(.2,.8,.2,1) both}
+#interactivePoster.poster-awake .plant-leaves{animation:leavesOpen 1.25s .28s cubic-bezier(.2,.8,.2,1) both}
+#interactivePoster.poster-awake .plant-seed{animation:seedGlow 1.4s .35s ease-out both}
 @keyframes plantSway{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg)}65%{transform:rotate(1.5deg)}}
 .drawing .middle-tree{transform-box:view-box;transform-origin:250px 350px}
-.drawing .middle-stem{transform-box:fill-box;transform-origin:50% 100%;animation:none}\n.drawing.is-awake .middle-stem{animation:stemGrow 1.15s cubic-bezier(.2,.8,.2,1) both}
-.drawing .middle-leaves{transform-box:fill-box;transform-origin:50% 100%;animation:none}\n.drawing.is-awake .middle-leaves{animation:leavesOpen 1.25s .3s cubic-bezier(.2,.8,.2,1) both}
+.drawing .middle-stem{transform-box:fill-box;transform-origin:50% 100%;animation:none}
+.drawing.is-awake .middle-stem{animation:stemGrow 1.15s cubic-bezier(.2,.8,.2,1) both}
+.drawing .middle-leaves{transform-box:fill-box;transform-origin:50% 100%;animation:none}
+.drawing.is-awake .middle-leaves{animation:leavesOpen 1.25s .3s cubic-bezier(.2,.8,.2,1) both}
 .drawing.is-awake .middle-tree{animation:treeSway 2s 1.1s ease-in-out both}
 @keyframes treeSway{0%,100%{transform:rotate(0)}35%{transform:rotate(-1.7deg)}70%{transform:rotate(1.2deg)}}
 /* Envelope sequence: seal lifts, flap folds back, letter rises visibly from the pocket. */
@@ -249,6 +254,16 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 @keyframes leafUnfurlRight{0%{opacity:.35;transform:rotate(48deg) scale(.35)}70%{opacity:1;transform:rotate(-8deg) scale(1.08)}100%{opacity:1;transform:rotate(0) scale(1)}}
 @keyframes leafUnfurlTop{0%{opacity:.25;transform:rotate(-25deg) scale(.25)}72%{opacity:1;transform:rotate(6deg) scale(1.1)}100%{opacity:1;transform:rotate(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#interactivePoster.poster-awake .poster-plant .plant-leaves path{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* Final plant animation: each leaf grows from its own attachment point. */
+.drawing .middle-stem{opacity:1;transform:scaleY(1);transform-origin:250px 350px}
+.drawing .middle-leaves path{opacity:1;transform-box:fill-box;transform-origin:50% 100%}
+.drawing.is-awake .middle-stem{animation:stemGrow 1.15s cubic-bezier(.2,.8,.2,1) both}
+.drawing.is-awake .leaf-left{animation:leafBloom .72s .42s cubic-bezier(.18,.75,.25,1) both}
+.drawing.is-awake .leaf-right{animation:leafBloom .78s .68s cubic-bezier(.18,.75,.25,1) both}
+.drawing.is-awake .leaf-top{animation:leafBloom .82s .94s cubic-bezier(.18,.75,.25,1) both}
+@keyframes leafBloom{0%{opacity:0;transform:scale(.08) rotate(-18deg)}65%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
 </style></head>
 <body><div class="noise"></div><div class="topline" id="topline"></div>
 <header class="nav hide" id="nav"><div class="nav-brand">Архив самого главного · № 001</div><div class="nav-right"><span class="nav-count" id="navCount">ВХОД</span><button id="letterLink">К письму ↓</button></div></header>
@@ -286,10 +301,10 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #a34838!imp
 <section class="middle reveal"><button class="drawing art-interactive" id="livingDrawing" type="button" aria-label="Запустить анимацию иллюстрации"><svg viewBox="0 0 500 390" fill="none"><rect x="30" y="24" width="440" height="330" fill="#d7d2c2" stroke="#596b59" stroke-width="2"/><path d="M250 24V354M30 190H470" stroke="#596b59" stroke-width="3"/><path d="M54 48L250 190L446 48M54 330L250 190L446 330" stroke="#84917c" stroke-width="2"/><g class="middle-tree">
  <path class="middle-stem" d="M250 350C248 284 254 234 250 180" stroke="#526d52" stroke-width="5"/>
  <g class="middle-leaves">
-  <path d="M250 251C203 249 175 221 180 181C222 180 250 207 250 251Z" fill="#80977a" stroke="#344b3e" stroke-width="2"/>
-  <path d="M251 218C266 172 303 156 339 172C326 213 294 233 251 218Z" fill="#a2ae91" stroke="#344b3e" stroke-width="2"/>
-  <path d="M250 181C222 145 225 108 254 80C281 111 278 151 250 181Z" fill="#9aaa88" stroke="#344b3e" stroke-width="2"/>
- </g><path d="M250 181V350" stroke="#344b3e" stroke-width="2"/>
+  <path class="leaf-left" d="M250 251C203 249 175 221 180 181C222 180 250 207 250 251Z" fill="#80977a" stroke="#344b3e" stroke-width="2"/>
+  <path class="leaf-right" d="M251 218C266 172 303 156 339 172C326 213 294 233 251 218Z" fill="#a2ae91" stroke="#344b3e" stroke-width="2"/>
+  <path class="leaf-top" d="M250 181C222 145 225 108 254 80C281 111 278 151 250 181Z" fill="#9aaa88" stroke="#344b3e" stroke-width="2"/>
+ </g>
  </g></svg><span class="drawing-caption">Авторская иллюстрация · Символ заботы и роста</span><span class="drawing-hint">ПРИКОСНИСЬ К РИСУНКУ</span></button><div><div class="overline">Главная часть коллекции</div><h2>Дом — это не адрес.<br><em>Это человек.</em></h2><p>Я могу оказаться в любом месте, повзрослеть, изменить планы, пройти через многое. Но есть вещи, которые не меняются. Ты всегда останешься моей мамой. А рядом с тобой мне всегда будет знакомо то самое чувство дома.</p><div class="pullquote">«Мне не нужно идеальное место. Мне важно, чтобы в моей жизни была ты».</div></div></section>
 <section class="letter-zone" id="letter"><div class="letter-wrap"><div class="letter-title reveal"><div class="overline">Экспонат без номера</div><h2>Письмо, которое я<br>не всегда умею сказать.</h2><p>Его не нужно читать быстро.</p></div>
 <article class="letter reveal"><div class="letter-top"><span>Личное · Для мамы</span><span>29 / 11 / 2026</span></div><p class="hello">Мам,</p>
